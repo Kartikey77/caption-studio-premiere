@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Caption Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <img class="brand-mark" src="assets/caption-studio-logo.png" alt="">
+      <h1>Caption Studio</h1>
+      <button id="publisher" class="text-button publisher">Built and published by Kartikey Yadav ↗</button>
+    </header>
+
+    <div class="settings-scroll" aria-label="Caption settings">
+    <section aria-labelledby="style-heading">
+      <div class="section-title"><h2 id="style-heading">Caption style</h2></div>
+      <label for="style">Preset</label>
+      <select id="style"></select>
+      <p id="style-description" class="hint"></p>
+      <div class="choice-row" role="group" aria-label="Caption timing">
+        <button type="button" id="timing-slide" aria-pressed="true">Smooth slide-in</button>
+        <button type="button" id="timing-word" aria-pressed="false">Word by word</button>
+        <button type="button" id="timing-static" aria-pressed="false">Full phrase</button>
+      </div>
+      <div id="mix-settings" class="font-group"></div>
+    </section>
+
+    <section aria-labelledby="font-heading">
+      <div class="section-title"><h2 id="font-heading">Fonts</h2></div>
+      <label class="zoom-check"><input id="font-unify" type="checkbox"> Use the same fonts across all presets</label>
+      <div id="font-preset-group">
+        <label for="font-preset">Preset to customize</label>
+        <select id="font-preset"></select>
+      </div>
+      <div id="style-fonts" class="font-group">
+        <label for="font-main">Main words</label>
+        <select id="font-main"></select>
+        <input id="font-main-custom" class="font-input" type="text" spellcheck="false"
+          placeholder="Installed font PostScript name" aria-label="Custom main font" style="display:none">
+        <div id="font-accent-group">
+          <label id="font-accent-label" for="font-accent">Accent words</label>
+          <select id="font-accent"></select>
+          <input id="font-accent-custom" class="font-input" type="text" spellcheck="false"
+            placeholder="Installed font PostScript name" aria-label="Custom accent font" style="display:none">
+        </div>
+      </div>
+      <p class="hint">Choose preset fonts or use the same fonts across the library. Add installed fonts by PostScript name.</p>
+    </section>
+
+    <section aria-labelledby="source-heading">
+      <div class="section-title"><h2 id="source-heading">Source</h2><button id="refresh" class="text-button">Refresh</button></div>
+      <label for="audio-track">Speech audio track</label>
+      <select id="audio-track"><option value="0">Audio 1</option></select>
+      <div class="hint">The active sequence stays untouched until you generate.</div>
+    </section>
+
+    <section aria-labelledby="language-heading">
+      <div class="section-title"><h2 id="language-heading">Caption language</h2></div>
+      <div class="choice-row" role="group" aria-label="Caption language">
+        <button type="button" id="language-premiere" aria-pressed="true">Original</button>
+        <button type="button" id="language-hinglish" aria-pressed="false">Hinglish</button>
+      </div>
+      <p class="hint">Hinglish uses Adobe’s Hindi transcript and restores common English words and phrases.</p>
+    </section>
+
+    <section aria-labelledby="zoom-heading">
+      <div class="section-title"><h2 id="zoom-heading">Footage</h2></div>
+      <label class="zoom-check"><input id="zoom-enabled" type="checkbox"> Auto punch-in on opening caption</label>
+      <div id="zoom-options" class="font-group" style="display:none">
+        <label for="zoom-track">Talking-head video track</label>
+        <select id="zoom-track"></select>
+        <label for="zoom-amount">Zoom strength</label>
+        <select id="zoom-amount">
+          <option value="110">Subtle · 110%</option>
+          <option value="116" selected>Medium · 116%</option>
+          <option value="124">Strong · 124%</option>
+        </select>
+        <p class="hint">Uses the clip's current framing and adds editable Scale keyframes.</p>
+      </div>
+    </section>
+
+    <footer>Caption Studio 0.2.10 · Kartikey Yadav</footer>
+    </div>
+    <div class="action-bar">
+    <button id="generate" class="primary">Generate captions</button>
+    <div id="status" class="status" role="status" aria-live="polite">Open a sequence to begin.</div>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
